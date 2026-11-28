@@ -32,7 +32,7 @@ void tetromino::initializeShape(std::string shape){
 /*
     Returns shape
 */
-std::string tetromino::getShape() {
+const std::string& tetromino::getShape() const{
     return shape;
 }
 

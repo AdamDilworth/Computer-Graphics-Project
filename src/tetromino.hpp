@@ -15,7 +15,7 @@ class tetromino {
         tetromino(std::string shape);
         
         // Returns shape type
-        std::string getShape();
+        const std::string& getShape() const;
 
         /*
             Rotates shape in X direction
