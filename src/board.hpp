@@ -88,7 +88,7 @@ class board{
         /*
             Stores grid of placed blocks
         */
-        const std::vector<std::optional<Block>>& getGrid();
+        const std::vector<std::optional<Block>> grid;
 
         /*
             Stores board dimensions

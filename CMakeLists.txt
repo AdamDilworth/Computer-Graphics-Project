@@ -27,6 +27,7 @@ add_executable(${PROJECT_NAME}
     src/inputManager.cpp
     src/window.cpp
     src/tetromino.cpp
+    src/board.cpp
 )
 
 # Run command
