@@ -9,6 +9,14 @@
 #include <vector>
 #include <glm/glm.hpp>
 
+/*
+    Block structure to define pieces of full tetromino shapes
+*/
+struct Block {
+    glm::ivec3 gridPos {0, 0 ,0};
+    glm::vec3 color {1.0f, 1.0f, 1.0f};
+};
+
 class tetromino {
     public:
         // Constructor
@@ -43,7 +51,7 @@ class tetromino {
         std::string shape;
 
         // Holds block data
-        std::vector<glm::ivec3> blocks;
+        std::vector<Block> blocks;
 
         /*
             Initialize shape
