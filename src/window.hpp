@@ -42,7 +42,7 @@ class window {
         int fbWidth, fbHeight;
 
         // Stores title
-        std::string_view title;
+        std::string title;
 
         // GLFW window
         GLFWwindow* mainWindow = nullptr;

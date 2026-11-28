@@ -27,7 +27,7 @@ void window::inititialize() {
     
     // Create Window
     GLFWmonitor* monitor = glfwGetPrimaryMonitor();
-    GLFWwindow* win = glfwCreateWindow(width, height, "Computer Graphics Project", nullptr, nullptr);
+    GLFWwindow* win = glfwCreateWindow(width, height, title.c_str(), nullptr, nullptr);
     mainWindow = win;
     if(!win){
         // Window Creation Failed
