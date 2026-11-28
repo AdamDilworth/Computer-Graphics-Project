@@ -158,3 +158,21 @@ void tetromino::rotateZ(std::string_view direction) {
         };
     }
 }
+
+/*
+    Moves tetromino shape
+
+    delta takes a 3D integer vector to translate each block making the shape
+*/
+void tetromino::move(glm::ivec3 delta) {
+    // Check if blocks is empty
+    if (blocks.empty()) {
+        std::println(stderr, "ERROR: Unable to move, blocks is empty");
+        return;
+    }
+
+    // Changes position of each block by delta
+    for (Block& block : blocks) {
+        block.gridPos += delta;
+    }
+}

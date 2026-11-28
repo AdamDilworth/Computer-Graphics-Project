@@ -46,6 +46,13 @@ class tetromino {
         */
         void rotateZ(std::string_view direction);
 
+        /*
+            Moves tetromino shape
+
+            delta takes a 3D integer vector to translate each block making the shape
+        */
+        void move(glm::ivec3 delta);
+
     private:
         // Holds shape type
         std::string shape;
