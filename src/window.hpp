@@ -51,7 +51,7 @@ class window {
         inputManager* mainInput = nullptr;
 
         // Initialize window
-        void inititialize();
+        void initialize();
 
         // Sets up glfw callbacks
         void setUpCallbacks();

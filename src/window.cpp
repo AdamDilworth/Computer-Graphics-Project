@@ -12,11 +12,11 @@
 // Constructor
 window::window(int width, int height, std::string_view title) 
     : width(width), height(height), title(title) {
-    inititialize();
+    initialize();
 }
 
 // Initialize window
-void window::inititialize() {
+void window::initialize() {
     // Initiate glfw
     if (!glfwInit()) {
         // Initialization failed
