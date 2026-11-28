@@ -60,7 +60,33 @@ const std::string& tetromino::getShape() const{
     direction allows "Clockwise" and "CounterClockwise"
 */
 void tetromino::rotateX(std::string_view direction) {
+    // Check if blocks is empty
+    if (blocks.empty()) {
+        std::println(stderr, "ERROR: Unable to rotateX, blocks is empty");
+        return;
+    }
 
+    // Check for valid direction
+    const bool isClockwise = (direction == "Clockwise");
+    const bool isCounterClockwise = (direction == "CounterClockwise");
+    if (!isClockwise && !isCounterClockwise) {
+        std::println(stderr, "ERROR: Invalid rotation direction '{}'.", direction);
+        return;
+    }
+
+    const glm::ivec3 pivot = blocks[0].gridPos;
+
+    for (Block& block : blocks) {
+        const glm::ivec3 rel = block.gridPos - pivot;
+        const int newY = isCounterClockwise ? -rel.z : rel.z;
+        const int newZ = isCounterClockwise ? rel.y : -rel.y;
+
+        block.gridPos = {
+            pivot.x + rel.x,
+            pivot.y + newY,
+            pivot.z + newZ
+        };
+    }
 }
 
 /*
@@ -69,7 +95,33 @@ void tetromino::rotateX(std::string_view direction) {
     direction allows "Clockwise" and "CounterClockwise"
 */
 void tetromino::rotateY(std::string_view direction) {
+    // Check if blocks is empty
+    if (blocks.empty()) {
+        std::println(stderr, "ERROR: Unable to rotateY, blocks is empty");
+        return;
+    }
 
+    // Check for valid direction
+    const bool isClockwise = (direction == "Clockwise");
+    const bool isCounterClockwise = (direction == "CounterClockwise");
+    if (!isClockwise && !isCounterClockwise) {
+        std::println(stderr, "ERROR: Invalid rotation direction '{}'.", direction);
+        return;
+    }
+
+    const glm::ivec3 pivot = blocks[0].gridPos;
+
+    for (Block& block : blocks) {
+        const glm::ivec3 rel = block.gridPos - pivot;
+        const int newX = isCounterClockwise ? rel.z : -rel.z;
+        const int newZ = isCounterClockwise ? -rel.x : rel.x;
+
+        block.gridPos = {
+            pivot.x + newX,
+            pivot.y + rel.y,
+            pivot.z + newZ
+        };
+    }
 }
 
 /*
@@ -78,5 +130,31 @@ void tetromino::rotateY(std::string_view direction) {
     direction allows "Clockwise" and "CounterClockwise"
 */
 void tetromino::rotateZ(std::string_view direction) {
+    // Check if blocks is empty
+    if (blocks.empty()) {
+        std::println(stderr, "ERROR: Unable to rotateZ, blocks is empty");
+        return;
+    }
 
+    // Check for valid direction
+    const bool isClockwise = (direction == "Clockwise");
+    const bool isCounterClockwise = (direction == "CounterClockwise");
+    if (!isClockwise && !isCounterClockwise) {
+        std::println(stderr, "ERROR: Invalid rotation direction '{}'.", direction);
+        return;
+    }
+
+    const glm::ivec3 pivot = blocks[0].gridPos;
+
+    for (Block& block : blocks) {
+        const glm::ivec3 rel = block.gridPos - pivot;
+        const int newX = isCounterClockwise ? -rel.y : rel.y;
+        const int newY = isCounterClockwise ? rel.x : -rel.x;
+
+        block.gridPos = {
+            pivot.x + newX,
+            pivot.y + newY,
+            pivot.z + rel.z
+        };
+    }
 }
