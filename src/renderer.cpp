@@ -251,6 +251,25 @@ void renderer::drawBlock(const Block& block, const glm::vec3& boardOrigin) const
     glDrawArrays(GL_TRIANGLES, 0, 36);
 }
 
+void renderer::drawBoardBounds(const board& gameBoard, const glm::vec3& boardOrigin, const glm::vec3& boundsColor) const {
+    const glm::vec3 extent{
+        static_cast<float>(gameBoard.getWidth()) * cellSize,
+        static_cast<float>(gameBoard.getHeight()) * cellSize,
+        static_cast<float>(gameBoard.getDepth()) * cellSize
+    };
+
+    // Grid cell (0, 0, 0) has min corner at boardOrigin - 0.5 * cellSize and max corner at boardOrigin + extent - 0.5 * cellSize
+    const glm::vec3 minCorner = boardOrigin - glm::vec3(0.5f * cellSize);
+    const glm::vec3 center = minCorner + 0.5f * extent;
+
+    glm::mat4 model = glm::translate(glm::mat4(1.0f), center);
+    model = glm::scale(model, extent);
+
+    glUniformMatrix4fv(glGetUniformLocation(lineShaderProgram, "uModel"), 1, GL_FALSE, glm::value_ptr(model));
+    glUniform3fv(glGetUniformLocation(lineShaderProgram, "uColor"), 1, glm::value_ptr(boundsColor));
+    glDrawArrays(GL_LINES, 0, 24);
+}
+
 /*
     Main render function
 */
@@ -305,6 +324,27 @@ void renderer::render(const board& gameBoard, const tetromino& activePiece, int 
         // Slightly brighter or crisp dark outline works well—dark outline keeps colors vibrant
         drawBlockOutline(block, boardOrigin, glm::vec3(0.05f, 0.05f, 0.07f));
     }
+    glBindVertexArray(0);
+
+    glLineWidth(2.0f);
+    glUseProgram(lineShaderProgram);
+    glUniformMatrix4fv(glGetUniformLocation(lineShaderProgram, "uView"), 1, GL_FALSE, glm::value_ptr(view));
+    glUniformMatrix4fv(glGetUniformLocation(lineShaderProgram, "uProjection"), 1, GL_FALSE, glm::value_ptr(projection));
+
+    glBindVertexArray(lineVao);
+
+    // Draw the 3D playfield well outline
+    drawBoardBounds(gameBoard, boardOrigin, glm::vec3(0.45f, 0.55f, 0.72f));
+
+    for (const auto& cell : gameBoard.getGrid()) {
+        if (cell.has_value()) {
+            drawBlockOutline(*cell, boardOrigin, glm::vec3(0.04f, 0.04f, 0.05f));
+        }
+    }
+    for (const Block& block : activePiece.getBlocks()) {
+        drawBlockOutline(block, boardOrigin, glm::vec3(0.05f, 0.05f, 0.07f));
+    }
+
     glBindVertexArray(0);
 }
 

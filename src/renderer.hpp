@@ -56,4 +56,5 @@ class renderer {
         GLuint linkProgram(GLuint vs, GLuint fs) const;
         void drawBlock(const Block& block, const glm::vec3& boardOrigin) const;
         void drawBlockOutline(const Block& block, const glm::vec3& boardOrigin, const glm::vec3& outlineColor) const;
+        void drawBoardBounds(const board& gameBoard, const glm::vec3& boardOrigin, const glm::vec3& boundsColor) const;
 };

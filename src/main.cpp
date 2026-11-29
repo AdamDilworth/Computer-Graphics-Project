@@ -14,9 +14,9 @@
 
 int main() {
     // Initialize project
-    window window(756, 756, "Computer Graphics Project");
+    window window(800, 800, "Computer Graphics Project");
     inputManager input;
-    board gameBoard(6, 12, 6);
+    board gameBoard(8, 12, 8);
     tetromino activePiece("L");
     renderer gameRenderer(1.0f);
 
