@@ -5,39 +5,107 @@
 */
 
 #define GLFW_INCLUDE_NONE
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
-#include <print>
+#include "inputManager.hpp"
+#include "window.hpp"
+#include "tetromino.hpp"
+#include "board.hpp"
+#include "renderer.hpp"
 #include <iostream>
+#include <random>
+#include <print>
+
+int randomInt1To3() {
+    static std::mt19937 rng{std::random_device{}()};
+    static std::uniform_int_distribution<int> dist{1, 3};
+    return dist(rng);
+}
+
+std::string getRandomShapeName() {
+    int shape = randomInt1To3();
+    std::string shapeName = "";
+    switch (shape) {
+        case 1:
+            shapeName = "I";
+            break;
+        case 2:
+            shapeName = "T";
+            break;
+        case 3:
+            shapeName = "L";
+            break;
+    }
+
+    return shapeName;
+}
 
 int main() {
-    // Initiate glfw
-    if (!glfwInit()) {
-        // Initialization failed
-        std::cerr << "ERROR: Failed to initiate GLFW.\n";
-        glfwTerminate(); // Close glfw
-        std::exit(EXIT_FAILURE); // Exit program with error
-    }
-    
-    // Create Window
-    GLFWmonitor* monitor = glfwGetPrimaryMonitor();
-    const GLFWvidmode* mode = glfwGetVideoMode(monitor);
-    GLFWwindow* window = glfwCreateWindow(mode->width, mode->height, "Computer Graphics Project", monitor, NULL);
-    if(!window){
-        // Window Creation Failed
-        std::cerr << "ERROR: Failed to create window.\n";
-        glfwTerminate(); // Close glfw
-        std::exit(EXIT_FAILURE); // Exit program with error
-    }
-    glfwMakeContextCurrent(window);
-    gladLoadGL();
-    glfwSetKeyCallback(window, key_callback);
+    // Initialize project
+    window window(800, 800, "Computer Graphics Project");
+    inputManager input;
+    board gameBoard(6, 12, 6);
+    tetromino activePiece("L");
+    renderer gameRenderer(1.0f);
+    bool isGameOver = false;
+    bool restartRequested = false;
 
-    while (!glfwWindowShouldClose(window)) {
-        // Keep running
+    window.setInputManager(&input);
+    input.setWindow(&window);
+    input.setGameBoard(&gameBoard);
+    input.setTetromino(&activePiece);
+    input.setGameOver(&isGameOver); 
+    input.setRestartRequested(&restartRequested);  
+
+    // Start project loop
+    double lastFrameTime = glfwGetTime();
+    double fallTimer = 0.0;
+    const double fallInterval = 2.5;
+    glClearColor(0.12f, 0.14f, 0.20f, 1.0f);
+    while (!window.shouldClose()) { // Runs till window is told to close
+        const double currentFrameTime = glfwGetTime();
+        const double deltaTime = currentFrameTime - lastFrameTime;
+        lastFrameTime = currentFrameTime;
+
+        if (restartRequested) {
+            fallTimer = 0.0;
+            activePiece = tetromino(getRandomShapeName());
+            input.setTetromino(&activePiece);
+            restartRequested = false;
+        }
+
+        if (!isGameOver) {
+            fallTimer += deltaTime;
+            if (fallTimer >= fallInterval) {
+                fallTimer -= fallInterval;
+
+                tetromino preview = activePiece;
+                preview.move({0, -1, 0});
+                if (gameBoard.canPlaceTetromino(preview)) {
+                    activePiece.move({0, -1, 0});
+                }
+                else {
+                    gameBoard.lockTetromino(activePiece);
+                    gameBoard.clearFullPlanes();
+                    tetromino nextPiece(getRandomShapeName());
+                    if (!gameBoard.canPlaceTetromino(nextPiece)) {
+                        isGameOver = true;
+                        std::println("GAME OVER:: Unable to spawn next piece.");
+                    }
+                    else {
+                        activePiece = nextPiece;
+                        input.setTetromino(&activePiece);
+                    }
+                }
+            }
+        }
+
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        gameRenderer.render(gameBoard, activePiece, window.getWidth(), window.getHeight());
+        window.swapBuffers();
+        glfwPollEvents(); // Process input events
     }
 
-    // Close glfw before ending program
+    // Close glfw and renderer before ending program
+    gameRenderer.shutdown();
     glfwTerminate();
     return 0;
 }
