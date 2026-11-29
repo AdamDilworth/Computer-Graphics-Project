@@ -84,6 +84,11 @@ class board{
         */
         const std::vector<std::optional<Block>>& getGrid() const;
 
+        /*
+            Clears entire game board grid
+        */
+        void clearGrid();
+
     private:
         /*
             Stores grid of placed blocks

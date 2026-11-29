@@ -12,11 +12,30 @@
 #include "renderer.hpp"
 #include <iostream>
 #include <random>
+#include <print>
 
 int randomInt1To3() {
     static std::mt19937 rng{std::random_device{}()};
     static std::uniform_int_distribution<int> dist{1, 3};
     return dist(rng);
+}
+
+std::string getRandomShapeName() {
+    int shape = randomInt1To3();
+    std::string shapeName = "";
+    switch (shape) {
+        case 1:
+            shapeName = "I";
+            break;
+        case 2:
+            shapeName = "T";
+            break;
+        case 3:
+            shapeName = "L";
+            break;
+    }
+
+    return shapeName;
 }
 
 int main() {
@@ -26,11 +45,15 @@ int main() {
     board gameBoard(6, 12, 6);
     tetromino activePiece("L");
     renderer gameRenderer(1.0f);
+    bool isGameOver = false;
+    bool restartRequested = false;
 
     window.setInputManager(&input);
     input.setWindow(&window);
     input.setGameBoard(&gameBoard);
-    input.setTetromino(&activePiece);    
+    input.setTetromino(&activePiece);
+    input.setGameOver(&isGameOver); 
+    input.setRestartRequested(&restartRequested);  
 
     // Start project loop
     double lastFrameTime = glfwGetTime();
@@ -42,33 +65,36 @@ int main() {
         const double deltaTime = currentFrameTime - lastFrameTime;
         lastFrameTime = currentFrameTime;
 
-        fallTimer += deltaTime;
-        if (fallTimer >= fallInterval) {
-            fallTimer -= fallInterval;
+        if (restartRequested) {
+            fallTimer = 0.0;
+            activePiece = tetromino(getRandomShapeName());
+            input.setTetromino(&activePiece);
+            restartRequested = false;
+        }
 
-            tetromino preview = activePiece;
-            preview.move({0, -1, 0});
-            if (gameBoard.canPlaceTetromino(preview)) {
-                activePiece.move({0, -1, 0});
-            }
-            else {
-                gameBoard.lockTetromino(activePiece);
-                int shape = randomInt1To3();
-                std::string shapeName = "";
-                switch (shape) {
-                    case 1:
-                        shapeName = "I";
-                        break;
-                    case 2:
-                        shapeName = "T";
-                        break;
-                    case 3:
-                        shapeName = "L";
-                        break;
+        if (!isGameOver) {
+            fallTimer += deltaTime;
+            if (fallTimer >= fallInterval) {
+                fallTimer -= fallInterval;
+
+                tetromino preview = activePiece;
+                preview.move({0, -1, 0});
+                if (gameBoard.canPlaceTetromino(preview)) {
+                    activePiece.move({0, -1, 0});
                 }
-                activePiece = tetromino(shapeName);
-                input.setTetromino(&activePiece);
-                gameBoard.clearFullPlanes();
+                else {
+                    gameBoard.lockTetromino(activePiece);
+                    gameBoard.clearFullPlanes();
+                    tetromino nextPiece(getRandomShapeName());
+                    if (!gameBoard.canPlaceTetromino(nextPiece)) {
+                        isGameOver = true;
+                        std::println("GAME OVER:: Unable to spawn next piece.");
+                    }
+                    else {
+                        activePiece = nextPiece;
+                        input.setTetromino(&activePiece);
+                    }
+                }
             }
         }
 

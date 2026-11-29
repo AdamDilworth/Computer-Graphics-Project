@@ -207,3 +207,12 @@ const std::vector<std::optional<Block>>& board::getGrid() const {
 size_t board::toIndex(int x, int y, int z) const {
     return static_cast<size_t>(x) + static_cast<size_t>(width) * (static_cast<size_t>(z) + static_cast<size_t>(depth) * static_cast<size_t>(y));
 }
+
+/*
+    Clears entire game board grid
+*/
+void board::clearGrid() {
+    for (int i = height - 1; i >= 0; i--) {
+        clearPlane(i);
+    }
+}

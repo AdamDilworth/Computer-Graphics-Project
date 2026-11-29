@@ -28,6 +28,7 @@ void tetromino::initializeShape(std::string shape){
     if (shape == "I") { // I shaped block
         offsets = { {0, 0, 0}, {-1, 0, 0}, {1, 0, 0}, {2, 0, 0} };
         pieceColor = {0.0f, 0.9f, 0.9f};
+        startPosition.y ++;
     } else if (shape == "T") { // T shaped block
         offsets = { {0, 0, 0}, {-1, 0, 0}, {1, 0, 0}, {0, 1, 0} };
         pieceColor = {0.7f, 0.2f, 0.9f};

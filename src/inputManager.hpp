@@ -38,6 +38,12 @@ class inputManager {
         // Rotate piece if move is valid
         bool tryRotatePiece(std::string_view axis, std::string_view direction);
 
+        // Set game over status
+        void setGameOver(bool* isGameOver);
+
+        // Set restart request status
+        void setRestartRequested(bool* restartRequested);
+
     private:
         // Stores key states with true for pressed, false for unpressed
         std::unordered_map<int, bool> keyStates;
@@ -53,4 +59,10 @@ class inputManager {
 
         // Holds board pointer
         board* gameBoard = nullptr;
+
+        // Holds game over status pointer
+        bool* isGameOver = nullptr;
+
+        // Holds restart request pointer
+        bool* restartRequested = nullptr;
 };
