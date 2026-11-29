@@ -89,6 +89,12 @@ void inputManager::handleKey(int key, int scancode, int action, int mods) {
             std::println("Right pressed");
         
         tryMovePiece({1, 0, 0});
+    }// Space key handler
+    else if (key == GLFW_KEY_SPACE && action == GLFW_PRESS) {
+        if (logKeyHandler) // Log button press
+            std::println("Space pressed");
+        
+        tryMovePiece({0, -1, 0});
     }
 }
 
