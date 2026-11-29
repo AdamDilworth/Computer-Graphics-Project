@@ -176,3 +176,10 @@ void tetromino::move(glm::ivec3 delta) {
         block.gridPos += delta;
     }
 }
+
+/*
+    Returns blocks vector
+*/
+const std::vector<Block>& tetromino::getBlocks() const {
+    return blocks;
+}

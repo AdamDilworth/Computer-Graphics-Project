@@ -53,6 +53,11 @@ class tetromino {
         */
         void move(glm::ivec3 delta);
 
+        /*
+            Returns blocks vector
+        */
+        const std::vector<Block>& getBlocks() const;
+
     private:
         // Holds shape type
         std::string shape;

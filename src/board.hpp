@@ -82,13 +82,13 @@ class board{
         /*
             Accessor for grid of placed blocks
         */
-        const std::vector<std::optional<Block>>& getGrid();
+        const std::vector<std::optional<Block>>& getGrid() const;
 
     private:
         /*
             Stores grid of placed blocks
         */
-        const std::vector<std::optional<Block>> grid;
+        std::vector<std::optional<Block>> grid;
 
         /*
             Stores board dimensions
