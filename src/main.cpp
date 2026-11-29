@@ -11,6 +11,13 @@
 #include "board.hpp"
 #include "renderer.hpp"
 #include <iostream>
+#include <random>
+
+int randomInt1To3() {
+    static std::mt19937 rng{std::random_device{}()};
+    static std::uniform_int_distribution<int> dist{1, 3};
+    return dist(rng);
+}
 
 int main() {
     // Initialize project
@@ -19,14 +26,11 @@ int main() {
     board gameBoard(8, 12, 8);
     tetromino activePiece("L");
     renderer gameRenderer(1.0f);
-    
 
     window.setInputManager(&input);
     input.setWindow(&window);
     input.setGameBoard(&gameBoard);
-    input.setTetromino(&activePiece);
-    activePiece.move({4, 10, 4});
-    
+    input.setTetromino(&activePiece);    
 
     // Start project loop
     double lastFrameTime = glfwGetTime();
@@ -46,6 +50,24 @@ int main() {
             preview.move({0, -1, 0});
             if (gameBoard.canPlaceTetromino(preview)) {
                 activePiece.move({0, -1, 0});
+            }
+            else {
+                gameBoard.lockTetromino(activePiece);
+                int shape = randomInt1To3();
+                std::string shapeName = "";
+                switch (shape) {
+                    case 1:
+                        shapeName = "I";
+                        break;
+                    case 2:
+                        shapeName = "T";
+                        break;
+                    case 3:
+                        shapeName = "L";
+                        break;
+                }
+                activePiece = tetromino(shapeName);
+                input.setTetromino(&activePiece);
             }
         }
 

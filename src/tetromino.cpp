@@ -22,7 +22,7 @@ void tetromino::initializeShape(std::string shape){
     blocks.clear();
 
     std::vector<glm::ivec3> offsets;
-    glm::ivec3 startPosition = {0, 0, 0};
+    glm::ivec3 startPosition = {4, 10, 4};
     glm::vec3 pieceColor {1.0f};
 
     if (shape == "I") { // I shaped block
