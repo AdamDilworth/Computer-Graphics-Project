@@ -34,37 +34,61 @@ void inputManager::handleKey(int key, int scancode, int action, int mods) {
         if (logKeyHandler) // Log button press
             std::println("W pressed");
 
-        activePiece->rotateX("Clockwise");
+        tryRotatePiece("x", "Clockwise");
     }// S key handler
     else if (key == GLFW_KEY_S && action == GLFW_PRESS) {
         if (logKeyHandler) // Log button press
             std::println("S pressed");
         
-        activePiece->rotateX("CounterClockwise");
+        tryRotatePiece("x", "CounterClockwise");
     }// A key handler
     else if (key == GLFW_KEY_A && action == GLFW_PRESS) {
         if (logKeyHandler) // Log button press
             std::println("A pressed");
         
-        activePiece->rotateZ("CounterClockwise");
+        tryRotatePiece("z", "CounterClockwise");
     }// D key handler
     else if (key == GLFW_KEY_D && action == GLFW_PRESS) {
         if (logKeyHandler) // Log button press
             std::println("D pressed");
         
-        activePiece->rotateZ("Clockwise");
+        tryRotatePiece("z", "Clockwise");
     }// Q key handler
     else if (key == GLFW_KEY_Q && action == GLFW_PRESS) {
         if (logKeyHandler) // Log button press
             std::println("Q pressed");
         
-        activePiece->rotateY("CounterClockwise");
+        tryRotatePiece("y", "CounterClockwise");
     }// E key handler
     else if (key == GLFW_KEY_E && action == GLFW_PRESS) {
         if (logKeyHandler) // Log button press
             std::println("E pressed");
         
-        activePiece->rotateY("Clockwise");
+        tryRotatePiece("y", "Clockwise");
+    }// Up arrow key handler
+    else if (key == GLFW_KEY_UP && action == GLFW_PRESS) {
+        if (logKeyHandler) // Log button press
+            std::println("UP pressed");
+        
+        tryMovePiece({0, 0, -1});
+    }// Down arrow key handler
+    else if (key == GLFW_KEY_DOWN && action == GLFW_PRESS) {
+        if (logKeyHandler) // Log button press
+            std::println("Down pressed");
+        
+        tryMovePiece({0, 0, 1});
+    }// Left arrow key handler
+    else if (key == GLFW_KEY_LEFT && action == GLFW_PRESS) {
+        if (logKeyHandler) // Log button press
+            std::println("Left pressed");
+        
+        tryMovePiece({-1, 0, 0});
+    }// Right arrow key handler
+    else if (key == GLFW_KEY_RIGHT && action == GLFW_PRESS) {
+        if (logKeyHandler) // Log button press
+            std::println("Right pressed");
+        
+        tryMovePiece({1, 0, 0});
     }
 }
 
@@ -81,4 +105,45 @@ void inputManager::setGameBoard(board* gameBoard) {
 // Set tetronimo active piece
 void inputManager::setTetromino(tetromino* activePiece) {
     this->activePiece = activePiece;
+}
+
+// Move piece if move is valid
+bool inputManager::tryMovePiece(glm::ivec3 delta) {
+    tetromino preview = *activePiece;
+        preview.move(delta);
+        if (gameBoard->canPlaceTetromino(preview)) {
+            activePiece->move(delta);
+            return true;
+        }
+        else {
+            return false;
+        }
+}
+
+// Rotate piece if move is valid
+bool inputManager::tryRotatePiece(std::string_view axis, std::string_view direction) {
+    tetromino preview = *activePiece;
+    if (axis == "x") {
+        preview.rotateX(direction);
+        if (gameBoard->canPlaceTetromino(preview)) {
+            activePiece->rotateX(direction);
+            return true;
+        }
+    }
+    else if (axis == "y") {
+        preview.rotateY(direction);
+        if (gameBoard->canPlaceTetromino(preview)) {
+            activePiece->rotateY(direction);
+            return true;
+        }
+    }
+    else if (axis == "z") {
+        preview.rotateZ(direction);
+        if (gameBoard->canPlaceTetromino(preview)) {
+            activePiece->rotateZ(direction);
+            return true;
+        }
+    }
+    
+    return false;
 }

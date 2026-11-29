@@ -32,6 +32,12 @@ class inputManager {
         // Set tetronimo active piece
         void setTetromino(tetromino* activePiece);
 
+        // Move piece if move is valid
+        bool tryMovePiece(glm::ivec3 delta);
+
+        // Rotate piece if move is valid
+        bool tryRotatePiece(std::string_view axis, std::string_view direction);
+
     private:
         // Stores key states with true for pressed, false for unpressed
         std::unordered_map<int, bool> keyStates;
