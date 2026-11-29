@@ -7,25 +7,34 @@
 #define GLFW_INCLUDE_NONE
 #include "inputManager.hpp"
 #include "window.hpp"
+#include "tetromino.hpp"
+#include "board.hpp"
+#include "renderer.hpp"
 #include <iostream>
 
 int main() {
     // Initialize project
-    window window(512, 512, "Computer Graphics Project");
+    window window(756, 756, "Computer Graphics Project");
     inputManager input;
 
-    // Link window and input manager
     window.setInputManager(&input);
     input.setWindow(&window);
+
+    board gameBoard(6, 12, 6);
+    tetromino activePiece("T");
+    activePiece.move({3, 8, 3});
+    renderer gameRenderer(1.0f);
 
     // Start project loop
     while (!window.shouldClose()) { // Runs till window is told to close
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        gameRenderer.render(gameBoard, activePiece, window.getWidth(), window.getHeight());
         window.swapBuffers();
         glfwPollEvents(); // Process input events
     }
 
-    // Close glfw before ending program
+    // Close glfw and renderer before ending program
+    gameRenderer.shutdown();
     glfwTerminate();
     return 0;
 }

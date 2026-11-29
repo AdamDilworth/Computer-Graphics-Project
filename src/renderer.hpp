@@ -43,11 +43,17 @@ class renderer {
         float cellSize = 1.0f;
         GLuint vao = 0;
         GLuint vbo = 0;
+        GLuint lineVao = 0;
+        GLuint lineVbo = 0;
         GLuint shaderProgram = 0;
+        GLuint lineShaderProgram = 0;
         bool initialized = false;
 
         void initMesh();
+        void initOutlineMesh();
         void initShaders();
         GLuint compileShader(GLenum type, std::string_view src) const;
+        GLuint linkProgram(GLuint vs, GLuint fs) const;
         void drawBlock(const Block& block, const glm::vec3& boardOrigin) const;
+        void drawBlockOutline(const Block& block, const glm::vec3& boardOrigin, const glm::vec3& outlineColor) const;
 };
