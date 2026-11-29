@@ -16,14 +16,16 @@ int main() {
     // Initialize project
     window window(756, 756, "Computer Graphics Project");
     inputManager input;
+    board gameBoard(6, 12, 6);
+    tetromino activePiece("L");
+    renderer gameRenderer(1.0f);
 
     window.setInputManager(&input);
     input.setWindow(&window);
-
-    board gameBoard(6, 12, 6);
-    tetromino activePiece("T");
+    input.setGameBoard(&gameBoard);
+    input.setTetromino(&activePiece);
     activePiece.move({3, 8, 3});
-    renderer gameRenderer(1.0f);
+    
 
     // Start project loop
     while (!window.shouldClose()) { // Runs till window is told to close

@@ -6,6 +6,9 @@
 
 #pragma once
 #include <unordered_map>
+#include "window.hpp"
+#include "tetromino.hpp"
+#include "board.hpp"
 
 class window;
 
@@ -23,6 +26,12 @@ class inputManager {
         // Set window
         void setWindow(window* window);
 
+        // Set gameboard
+        void setGameBoard(board* gameBoard);
+
+        // Set tetronimo active piece
+        void setTetromino(tetromino* activePiece);
+
     private:
         // Stores key states with true for pressed, false for unpressed
         std::unordered_map<int, bool> keyStates;
@@ -32,4 +41,10 @@ class inputManager {
 
         // Holds window pointer
         window* mainWindow = nullptr;
+
+        // Holds tetromino pointer
+        tetromino* activePiece = nullptr;
+
+        // Holds board pointer
+        board* gameBoard = nullptr;
 };
