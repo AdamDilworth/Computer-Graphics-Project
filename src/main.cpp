@@ -23,7 +23,7 @@ int main() {
     // Initialize project
     window window(800, 800, "Computer Graphics Project");
     inputManager input;
-    board gameBoard(8, 12, 8);
+    board gameBoard(6, 12, 6);
     tetromino activePiece("L");
     renderer gameRenderer(1.0f);
 
@@ -68,6 +68,7 @@ int main() {
                 }
                 activePiece = tetromino(shapeName);
                 input.setTetromino(&activePiece);
+                gameBoard.clearFullPlanes();
             }
         }
 
