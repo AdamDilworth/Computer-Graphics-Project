@@ -24,11 +24,12 @@ int main() {
     input.setWindow(&window);
     input.setGameBoard(&gameBoard);
     input.setTetromino(&activePiece);
-    activePiece.move({3, 8, 3});
+    activePiece.move({4, 12, 4});
     
 
     // Start project loop
     while (!window.shouldClose()) { // Runs till window is told to close
+        glClearColor(0.12f, 0.14f, 0.20f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         gameRenderer.render(gameBoard, activePiece, window.getWidth(), window.getHeight());
         window.swapBuffers();

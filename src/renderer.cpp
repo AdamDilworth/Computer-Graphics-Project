@@ -280,7 +280,7 @@ void renderer::render(const board& gameBoard, const tetromino& activePiece, int 
     const float aspect = static_cast<float>(width) / static_cast<float>(safeHeight);
     const glm::mat4 projection = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 100.0f);
     const glm::mat4 view = glm::lookAt(
-        glm::vec3(11.0f, 12.0f, 14.0f),
+        glm::vec3(13.0f, 12.0f, 16.0f),
         glm::vec3(0.0f, static_cast<float>(gameBoard.getHeight()) * 0.45f, 0.0f),
         glm::vec3(0.0f, 1.0f, 0.0f)
     );
