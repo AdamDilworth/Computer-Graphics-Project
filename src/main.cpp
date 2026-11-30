@@ -60,7 +60,7 @@ int main() {
     window window(800, 800, "Computer Graphics Project SCORE: 0");
     inputManager input;
     board gameBoard(6, 12, 6);
-    tetromino activePiece("L");
+    tetromino activePiece(getRandomShapeName());
     renderer gameRenderer(1.0f);
     bool isGameOver = false;
     bool restartRequested = false;
