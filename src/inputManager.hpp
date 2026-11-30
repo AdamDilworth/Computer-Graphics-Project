@@ -49,7 +49,7 @@ class inputManager {
         std::unordered_map<int, bool> keyStates;
 
         // Logs keyhandler events in console when true
-        bool logKeyHandler = true;
+        bool logKeyHandler = false;
 
         // Holds window pointer
         window* mainWindow = nullptr;

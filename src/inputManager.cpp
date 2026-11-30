@@ -24,14 +24,15 @@ bool inputManager::isKeyPressed(int key) {
 
 // Allows handling of key presses
 void inputManager::handleKey(int key, int scancode, int action, int mods) {
+    // ESC key handler
+    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
+        mainWindow->setShouldClose(true);
+        if (logKeyHandler) // Log button press
+            std::println("ESC pressed");
+    }
     if (!*isGameOver) { // Listeners for game active status only
-        // ESC key handler
-        if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-            mainWindow->setShouldClose(true);
-            if (logKeyHandler) // Log button press
-                std::println("ESC pressed");
-        }// W key handler
-        else if (key == GLFW_KEY_W && action == GLFW_PRESS) {
+        // W key handler
+        if (key == GLFW_KEY_W && action == GLFW_PRESS) {
             if (logKeyHandler) // Log button press
                 std::println("W pressed");
 
