@@ -34,6 +34,9 @@ class window {
         // Sets input manager
         void setInputManager(inputManager* input);
 
+        // Set window title
+        void setWindowTitle(std::string_view title);
+
     private:
         // Width and Height
         int width, height;

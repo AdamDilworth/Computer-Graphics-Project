@@ -57,7 +57,7 @@ int calculateScore(int rowsCleared) {
 
 int main() {
     // Initialize project
-    window window(800, 800, "Computer Graphics Project");
+    window window(800, 800, "Computer Graphics Project SCORE: 0");
     inputManager input;
     board gameBoard(6, 12, 6);
     tetromino activePiece("L");
@@ -86,6 +86,8 @@ int main() {
         if (restartRequested) {
             fallTimer = 0.0;
             score = 0;
+            std::string title = "Computer Graphics Project SCORE: " + std::to_string(score);
+            window.setWindowTitle(title);
             activePiece = tetromino(getRandomShapeName());
             input.setTetromino(&activePiece);
             restartRequested = false;
@@ -110,12 +112,15 @@ int main() {
                     if (!gameBoard.canPlaceTetromino(nextPiece)) {
                         isGameOver = true;
                         std::println("GAME OVER:: Unable to spawn next piece.");
+                        window.setWindowTitle("Computer Graphics Project - GAME OVER 'R' to restart");
                     }
                     else {
                         activePiece = nextPiece;
                         input.setTetromino(&activePiece);
                         if (rowsCleared > 0) {
                             std::println("SCORE: {}", score);
+                            std::string title = "Computer Graphics Project SCORE: " + std::to_string(score);
+                            window.setWindowTitle(title);
                         }
                     }
                 }
