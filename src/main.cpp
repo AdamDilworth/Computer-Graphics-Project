@@ -38,12 +38,29 @@ std::string getRandomShapeName() {
     return shapeName;
 }
 
+int calculateScore(int rowsCleared) {
+    if (rowsCleared == 1) {
+        return 1;
+    }
+    else if (rowsCleared == 2) {
+        return 3;
+    }
+    else if (rowsCleared == 3) {
+        return 5;
+    }
+    else if (rowsCleared == 4) {
+        return 8;
+    }
+
+    return rowsCleared;
+}
+
 int main() {
     // Initialize project
-    window window(800, 800, "Computer Graphics Project");
+    window window(800, 800, "Computer Graphics Project SCORE: 0");
     inputManager input;
     board gameBoard(6, 12, 6);
-    tetromino activePiece("L");
+    tetromino activePiece(getRandomShapeName());
     renderer gameRenderer(1.0f);
     bool isGameOver = false;
     bool restartRequested = false;
@@ -59,6 +76,7 @@ int main() {
     double lastFrameTime = glfwGetTime();
     double fallTimer = 0.0;
     const double fallInterval = 2.5;
+    int score = 0;
     glClearColor(0.12f, 0.14f, 0.20f, 1.0f);
     while (!window.shouldClose()) { // Runs till window is told to close
         const double currentFrameTime = glfwGetTime();
@@ -67,6 +85,9 @@ int main() {
 
         if (restartRequested) {
             fallTimer = 0.0;
+            score = 0;
+            std::string title = "Computer Graphics Project SCORE: " + std::to_string(score);
+            window.setWindowTitle(title);
             activePiece = tetromino(getRandomShapeName());
             input.setTetromino(&activePiece);
             restartRequested = false;
@@ -84,15 +105,23 @@ int main() {
                 }
                 else {
                     gameBoard.lockTetromino(activePiece);
-                    gameBoard.clearFullPlanes();
+                    int rowsCleared = 0;
+                    rowsCleared += gameBoard.clearFullPlanes();
+                    score += calculateScore(rowsCleared);
                     tetromino nextPiece(getRandomShapeName());
                     if (!gameBoard.canPlaceTetromino(nextPiece)) {
                         isGameOver = true;
                         std::println("GAME OVER:: Unable to spawn next piece.");
+                        window.setWindowTitle("Computer Graphics Project - GAME OVER 'R' to restart");
                     }
                     else {
                         activePiece = nextPiece;
                         input.setTetromino(&activePiece);
+                        if (rowsCleared > 0) {
+                            std::println("SCORE: {}", score);
+                            std::string title = "Computer Graphics Project SCORE: " + std::to_string(score);
+                            window.setWindowTitle(title);
+                        }
                     }
                 }
             }

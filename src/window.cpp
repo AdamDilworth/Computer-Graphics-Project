@@ -8,6 +8,7 @@
 #include "inputManager.hpp"
 #include <iostream>
 #include <print>
+#include <string>
 
 // Constructor
 window::window(int width, int height, std::string_view title) 
@@ -104,4 +105,12 @@ int window::getWidth() const {
 // Returns height
 int window::getHeight() const {
     return height;
+}
+
+// Set window title
+void window::setWindowTitle(std::string_view newTitle) {
+    title = std::string(newTitle);
+    if (mainWindow) {
+        glfwSetWindowTitle(mainWindow, title.c_str());
+    }
 }
